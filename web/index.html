@@ -6,12 +6,17 @@
   <meta name="color-scheme" content="light dark">
   <title>Location Detector</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="labels.js"></script>
-  <script defer src="map.js"></script>
-  <script defer src="observations.js"></script>
+  <script defer src="platform.js"></script>
 </head>
 <body>
   <main>
+    <section id="inactive" class="intro" hidden>
+      <h3>Relax, the detector is off.</h3>
+      <p>This page only collects observations on macOS, iOS, and iPadOS.</p>
+    </section>
+    <noscript>JavaScript is required to run the detector.</noscript>
+  </main>
+  <template id="detector">
     <section>
       <header class="intro">
         <h3>Location Detector</h3>
@@ -46,6 +51,6 @@
         <small>Solar altitude −3° · Terminator tolerance ±10 km</small>
       </footer>
     </section>
-  </main>
+  </template>
 </body>
 </html>
