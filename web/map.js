@@ -70,6 +70,9 @@ const closer = document.querySelector("#closer");
 const farther = document.querySelector("#farther");
 const reset = document.querySelector("#reset");
 const view = { x: 0, y: 0, zoom: 1 };
+// Latitude bounds of the cropped land.svg viewport.
+const northLatitude = 75;
+const latitudeSpan = 150;
 const maxZoom = 64;
 let frame = 0;
 
@@ -117,7 +120,8 @@ function paintRegion(w, h, palette) {
   const dx = w / width, dy = h / height;
   for (let y = 0; y < height; y++) {
     base.fill(0); cosine.fill(0); sine.fill(0);
-    const lat = Math.PI * (0.5 - view.y - (y + 0.5) / (height * view.zoom));
+    const mapY = view.y + (y + 0.5) / (height * view.zoom);
+    const lat = (northLatitude - mapY * latitudeSpan) * Math.PI / 180;
     const sl = Math.sin(lat), cl = Math.cos(lat);
     for (const r of reports) {
       // penalty = clamp(c + u*cos(lon) + v*sin(lon), 0, 1)
@@ -168,7 +172,7 @@ function paintLabels(w, h, palette) {
   for (const [name, lon, lat, minZoom, city] of labels) {
     if (view.zoom < minZoom) continue;
     const x = ((lon + 180) / 360 - view.x) * w * view.zoom;
-    const y = ((90 - lat) / 180 - view.y) * h * view.zoom;
+    const y = ((northLatitude - lat) / latitudeSpan - view.y) * h * view.zoom;
     if (x < 0 || x > w || y < 0 || y > h) continue;
     ctx.font = city ? "11px system-ui" : "bold 12px system-ui";
     const width = ctx.measureText(name).width;

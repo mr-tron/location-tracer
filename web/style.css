@@ -74,7 +74,7 @@ footer {
 }
 
 .map {
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 360 / 150;
   overflow: hidden;
 }
 
@@ -140,11 +140,12 @@ footer small {
 .credit a { color: var(--text); }
 
 .stats {
+  flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 12px 28px;
   border-top: 1px solid var(--border);
-  margin: 18px 0 0;
+  margin: 0;
   padding-top: 12px;
 }
 .stats dt { font-size: 12px; color: var(--muted); }

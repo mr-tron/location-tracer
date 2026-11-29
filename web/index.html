@@ -29,11 +29,6 @@
           <p>Your observations stay in this browser’s local storage between visits. The estimate runs entirely on your device, without an IP lookup, a backend server, or a request for your location.</p>
         </details>
       </header>
-      <dl class="stats">
-        <div><dt>System appearance</dt><dd id="theme">—</dd></div>
-        <div><dt>Observations</dt><dd id="count">0</dd></div>
-        <div><dt>Last observed change</dt><dd id="last-change">—</dd></div>
-      </dl>
       <p id="status" role="status"></p>
       <div class="map">
         <img src="land.svg" alt="World map">
@@ -49,6 +44,11 @@
         <span><i class="gradient"></i>Stronger shading indicates a closer match</span>
         <span><i class="contour"></i>50% relative weight contour</span>
         <small>Solar altitude −3° · Terminator tolerance ±10 km</small>
+        <dl class="stats">
+          <div><dt>System appearance</dt><dd id="theme">—</dd></div>
+          <div><dt>Observations</dt><dd id="count">0</dd></div>
+          <div><dt>Last observed change</dt><dd id="last-change">—</dd></div>
+        </dl>
       </footer>
     </section>
   </template>
