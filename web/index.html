@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Location Detector</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="labels.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="observations.js"></script>
+</head>
+<body>
+  <main>
+    <section>
+      <header class="intro">
+        <h3>Location Detector</h3>
+        <p>Keep this page open or visit occasionally to help it narrow down your likely location.</p>
+        <details>
+          <summary>How it works</summary>
+          <p>This works on macOS with Appearance set to Auto. When you visit, the page reads whether your system is in light or dark mode. It checks again every minute and records the time whenever it sees the theme switch.</p>
+          <p>For each observation, the browser calculates the Sun’s altitude across the map. Light mode favors places where the Sun was above the twilight threshold, and dark mode favors places where it was below. The model sets that threshold at 3° below the horizon and allows a 10 km margin on either side.</p>
+          <p>A switch to light mode helps pinpoint where dawn was happening at that moment. A switch to dark mode does the same for dusk. Areas with stronger shading on the map are a closer match across all your observations.</p>
+          <p>Your observations stay in this browser’s local storage between visits. The estimate runs entirely on your device, without an IP lookup, a backend server, or a request for your location.</p>
+        </details>
+      </header>
+      <dl class="stats">
+        <div><dt>System appearance</dt><dd id="theme">—</dd></div>
+        <div><dt>Observations</dt><dd id="count">0</dd></div>
+        <div><dt>Last observed change</dt><dd id="last-change">—</dd></div>
+      </dl>
+      <p id="status" role="status"></p>
+      <div class="map">
+        <img src="land.svg" alt="World map">
+        <canvas aria-label="Relative agreement with observed theme changes"></canvas>
+        <div class="zoom">
+          <button type="button" id="closer" aria-label="Zoom in">+</button>
+          <button type="button" id="farther" aria-label="Zoom out">−</button>
+          <button type="button" id="reset">World view</button>
+        </div>
+        <div class="credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></div>
+      </div>
+      <footer>
+        <span><i class="gradient"></i>Stronger shading indicates a closer match</span>
+        <span><i class="contour"></i>50% relative weight contour</span>
+        <small>Solar altitude −3° · Terminator tolerance ±10 km</small>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

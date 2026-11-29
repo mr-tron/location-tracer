@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light dark;
+  --page: #f8f8f3;
+  --text: #24382f;
+  --muted: #53675d;
+  --water: #e5eeec;
+  --border: #b9c8c0;
+  --control: #fffffff2;
+  --outline: #d81c32;
+  --heat: 161 35 64;
+  --city: #28453a;
+  --country: #526151;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #19211e;
+    --text: #e6eee9;
+    --muted: #afc0b6;
+    --water: #223538;
+    --border: #52645c;
+    --control: #23302af2;
+    --outline: #ff8399;
+    --heat: 244 98 131;
+    --city: #f1f6ed;
+    --country: #d0dbce;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/1.5 system-ui,sans-serif;
+}
+
+.intro {
+  max-width: 72ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.intro h3 { margin: 0; }
+.intro p { margin: .5rem 0 0; }
+.intro details { margin-top: .75rem; }
+.intro summary { width: fit-content; margin: 0 auto; cursor: pointer; }
+.intro details p { text-align: start; }
+
+small {
+  font: 13px system-ui;
+  color: var(--muted);
+}
+
+section {
+  padding: 32px clamp(16px,3vw,56px);
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.map {
+  position: relative;
+  margin-top: 24px;
+  background: var(--water);
+  border: 1px solid var(--border);
+}
+
+.map {
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+}
+
+.map img {
+  transform-origin: top left;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+footer {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+footer span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+i {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border);
+  background: var(--water);
+  border-radius: 3px;
+}
+
+i.gradient {
+  width: 46px;
+  background: linear-gradient(to right, transparent, rgb(var(--heat) / 71%));
+}
+
+i.contour {
+  border: 2px solid var(--outline);
+  background: transparent;
+}
+
+footer small {
+  margin-left: auto;
+}
+
+.map canvas:active { cursor: grabbing; }
+.zoom, .credit { position: absolute; background: var(--control); border-radius: 4px; }
+.zoom { top: 10px; left: 10px; display: flex; overflow: hidden; }
+.zoom button { background: transparent; border: 1px solid var(--border); min-width: 34px; height: 34px; color: var(--text); cursor: pointer; }
+.zoom button:disabled { opacity: .45; }
+.credit { bottom: 2px; right: 3px; padding: 1px 4px; font-size: 10px; }
+.credit a { color: var(--text); }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  border-top: 1px solid var(--border);
+  margin: 18px 0 0;
+  padding-top: 12px;
+}
+.stats dt { font-size: 12px; color: var(--muted); }
+.stats dd { margin: 2px 0 0; font-variant-numeric: tabular-nums; }
